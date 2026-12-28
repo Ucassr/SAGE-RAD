@@ -4,9 +4,9 @@
 
 <h3>Class-Dependent SAR Reliance and Optical-Anchored Fusion<br>for Post-Disaster Building Damage Mapping</h3>
 
-Muhammad Mubeen, Zhenfeng Shao<sup>*</sup>, Saim Khan, Muhammad Aziz Abid, Shimaa Holail
+Muhammad Mubeen<sup>a</sup>, Zhenfeng Shao<sup>a,*</sup>, Saim Khan<sup>a</sup>, Muhammad Aziz Abid<sup>a</sup>, Shimaa Holail<sup>a</sup>, Zhang Nan<sup>b</sup>
 
-LIESMARS, Wuhan University &nbsp;·&nbsp; <sup>*</sup> Corresponding author
+<sup>a</sup> LIESMARS, Wuhan University &nbsp;·&nbsp; <sup>b</sup> WISDRI City Construction Engineering Research Incorporation Ltd, Wuhan &nbsp;·&nbsp; <sup>*</sup> Corresponding author
 
 ![Paper](https://img.shields.io/badge/Paper-coming%20soon-b31b1b)
 [![Dataset](https://img.shields.io/badge/Dataset-BRIGHT-1f6feb)](https://github.com/ChenHongruixuan/BRIGHT)
@@ -152,7 +152,7 @@ The paper is in preparation for a journal. Until it appears, please cite this re
 
 ```bibtex
 @misc{mubeen2026sagerad,
-  author = {Mubeen, Muhammad and Shao, Zhenfeng and Khan, Saim and Abid, Muhammad Aziz and Holail, Shimaa},
+  author = {Mubeen, Muhammad and Shao, Zhenfeng and Khan, Saim and Abid, Muhammad Aziz and Holail, Shimaa and Zhang, Nan},
   title  = {Class-Dependent {SAR} Reliance and Optical-Anchored Fusion for Post-Disaster Building Damage Mapping},
   year   = {2026},
   url    = {https://github.com/Ucassr/SAGE-RAD}
