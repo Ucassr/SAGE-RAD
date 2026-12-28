@@ -1,0 +1,65 @@
+# Settings of the paper. Data paths can also be given with --data-root and --splits.
+seed: 0
+deterministic: true
+device: auto
+dataset:
+  root: data/BRIGHT
+  train_split: data/splits/train_set.txt
+  val_split: data/splits/val_set.txt
+  test_split: data/splits/test_set.txt
+  ignore_index: 255
+  mask_image_nodata: false
+  speckle_probability: 0.5
+  speckle_alpha: 8.0
+  normalization:
+    rgb_scale: 255.0
+    rgb_mean: [0.485, 0.456, 0.406]
+    rgb_std: [0.229, 0.224, 0.225]
+    sar_scale: 1.0
+    sar_log1p: true
+    sar_mean: 3.646606          # log(1 + x) over the valid SAR pixels of the training tiles
+    sar_std: 1.340253
+model:
+  rgb_encoder: convnext
+  decoder_channels: 256
+  window_size: 8
+  attention_heads: 4
+  gamma_init: 0.1
+  drop_path_rate: 0.1
+  dropout: 0.1
+  gradient_checkpointing: true
+pretrained:                     # ImageNet-1k weights of ConvNeXt-T
+  rgb_path: pretrained/convnext_tiny_1k_224_ema.pth
+  sar_path: pretrained/convnext_tiny_1k_224_ema.pth
+training:
+  batch_size: 4
+  accumulation_steps: 4         # 16 samples per step
+  crop_size: 640
+  sample_budget: 800000         # 50,000 steps
+  val_every_steps: 2500
+  num_workers: 2
+  amp: true
+  amp_init_scale: 1024.0
+  grad_clip: 1.0
+  log_every: 100
+optimizer:
+  name: AdamW
+  encoder_lr: 0.0001
+  decoder_lr: 0.0001
+  weight_decay: 0.005
+  warmup_steps: 1500
+  min_lr: 0.000001
+loss:
+  class_weights: [1.0, 2.770676, 3.650177]   # min(sqrt(n_intact / n_class), 10) from the training labels
+  building_weight: 1.0
+  damage_weight: 1.0
+  ordinal_weight: 0.3
+  bce_weight: 1.0
+  dice_weight: 1.0
+  ce_weight: 1.0
+  lovasz_weight: 0.75
+evaluation:
+  threshold: 0.5
+  tile_size: 640
+  overlap: 128
+  tile_batch_size: 1

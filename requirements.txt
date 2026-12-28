@@ -1,0 +1,6 @@
+# Paper: Python 3.8, PyTorch 1.7.1 with CUDA 10.1. Install PyTorch for your own CUDA version first.
+torch>=1.7.1
+numpy>=1.19
+PyYAML
+tifffile
+imagecodecs
