@@ -32,7 +32,7 @@ from the radar image?
 * 🔍 **SAR replacement test.** Exchange the SAR image of a tile for that of another tile from the same event, keep the
   weights fixed, and see what each damage class loses. No retraining, two inference passes, any checkpoint.
 * 🏚️ **Finding.** In five models on BRIGHT, the *destroyed* class depends on the radar image far more than the *damaged*
-  class. Building localisation rests on the optical image.
+  class. In SAGE-RAD, building localisation rests mainly on the optical image.
 * 🧠 **SAGE-RAD.** A network built on this division of roles. The optical image is the main path and locates the
   buildings. SAR evidence enters through bounded spatial cross-attention and helps to grade the damage.
 
@@ -40,7 +40,7 @@ from the radar image?
 
 ## 📊 Results
 
-**When the SAR image is replaced, SAGE-RAD loses the least destroyed-class IoU of the five models.**
+**When the SAR image is replaced, SAGE-RAD loses the smallest share of its destroyed-class IoU among the five models.**
 
 <p align="center">
 <picture>
@@ -57,7 +57,9 @@ BRIGHT validation split, main replacement mapping:
 | DeepLabV3+ | -17.0 % | -60.2 % | 54.24 |
 | SiamAttnUNet | -32.5 % | -72.4 % | 48.05 |
 | ChangeMamba | -17.1 % | -65.5 % | 55.42 |
-| **SAGE-RAD** | -19.5 ± 1.1 % | **-49.9 ± 1.8 %** | **56.57 ± 0.18** |
+| **SAGE-RAD** | -19.5 ± 1.1 % | **-49.9 ± 1.8 %** | 56.57 ± 0.18 |
+
+Ten further mappings, single events, the missing-data mask and SAR shifts are covered in [`results/`](results/README.md).
 
 BRIGHT test split (878 tiles), paired images:
 
